@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le principali minacce all'IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #060810;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --accent: #00e5ff;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,229,255,0.15);
+    --card: rgba(13,18,32,0.8);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(6,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  section {
+    padding: 9rem 4rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #94a3b8;
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  .threats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .threat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .threat-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .threat-card:hover {
+    border-color: rgba(0,229,255,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(0,229,255,0.1);
+  }
+
+  .threat-card:hover::before { opacity: 1; }
+
+  .threat-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .threat-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .threat-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .threat-card p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.7;
+  }
+
+  .page-nav {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg2);
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  .footer-left span { color: var(--accent); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: right;
+    line-height: 2;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 8rem 1.5rem 4rem; }
+    .threats-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem 1.5rem; text-align: center; }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IA · Sicurezza</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cos-e.html">Cos'è</a></li>
+    <li><a href="minacce.html">Minacce</a></li>
+    <li><a href="casi.html">Casi Reali</a></li>
+    <li><a href="normativa.html">Normativa</a></li>
+    <li><a href="soluzioni.html">Soluzioni</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+</nav>
+
+<section>
+  <div class="section-label">02 — Tipologie di attacco</div>
+  <h2>Le principali<br>minacce all'IA</h2>
+  <p class="section-intro">
+    I modelli di intelligenza artificiale sono esposti a forme di attacco molto particolari,
+    diverse da quelle dei software tradizionali. Comprenderle è fondamentale per prevenire
+    errori, manipolazioni e violazioni della privacy.
+  </p>
+
+  <div class="threats-grid">
+    <div class="threat-card">
+      <span class="threat-icon">🎭</span>
+      <div class="threat-name">Attacco n.1</div>
+      <h3>Adversarial Attacks</h3>
+      <p>
+        Sono modifiche minime e quasi invisibili all’input, come immagini, testi o audio,
+        che inducono il modello a sbagliare completamente interpretazione. Anche un piccolo dettaglio
+        alterato può portare l’IA a prendere una decisione errata.
+      </p>
+    </div>
+
+    <div class="threat-card">
+      <span class="threat-icon">☠️</span>
+      <div class="threat-name">Attacco n.2</div>
+      <h3>Data Poisoning</h3>
+      <p>
+        Avviene quando un attaccante inserisce dati falsi o manipolati nel dataset di addestramento.
+        In questo modo il modello impara schemi sbagliati oppure sviluppa comportamenti pericolosi
+        che possono essere attivati in seguito.
+      </p>
+    </div>
+
+    <div class="threat-card">
+      <span class="threat-icon">🕵️</span>
+      <div class="threat-name">Attacco n.3</div>
+      <h3>Model Extraction</h3>
+      <p>
+        Consiste nel ricostruire il funzionamento di un modello interrogandolo molte volte.
+        L’obiettivo è copiarne il comportamento, sottraendo valore economico e proprietà intellettuale
+        senza dover entrare direttamente nei server.
+      </p>
+    </div>
+
+    <div class="threat-card">
+      <span class="threat-icon">🔓</span>
+      <div class="threat-name">Attacco n.4</div>
+      <h3>Model Inversion</h3>
+      <p>
+        Attraverso le risposte del sistema, un attaccante può tentare di ricostruire dati sensibili
+        usati nell’addestramento. Questo rischio è particolarmente grave nei modelli basati su dati
+        sanitari, biometrici o personali.
+      </p>
+    </div>
+
+    <div class="threat-card">
+      <span class="threat-icon">💉</span>
+      <div class="threat-name">Attacco n.5</div>
+      <h3>Prompt Injection</h3>
+      <p>
+        Tipico dei modelli linguistici: istruzioni nascoste dentro il testo o nei contenuti forniti
+        al sistema possono alterarne il comportamento, spingendolo a ignorare regole, rivelare dati
+        o compiere azioni non previste.
+      </p>
+    </div>
+
+    <div class="threat-card">
+      <span class="threat-icon">🎯</span>
+      <div class="threat-name">Attacco n.6</div>
+      <h3>Membership Inference</h3>
+      <p>
+        Questo attacco cerca di capire se un certo dato era presente nel training set del modello.
+        Il pericolo riguarda la privacy, perché può rivelare se informazioni personali di qualcuno
+        sono state usate per addestrare il sistema.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="cos-e.html" class="btn btn-ghost">← Pagina precedente</a>
+    <a href="casi.html" class="btn btn-primary">Prosegui: Casi reali →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <span>Sicurezza dei Sistemi e Modelli di IA</span><br>
+    Educazione Civica · Informatica<br>
+    Giuseppe Giacoia · 5ª LS-B<br>
+    Anno scolastico 2025-2026
+  </div>
+  <div class="footer-right">
+    Fonti: EU AI Act · NIST AI RMF<br>
+    ENISA · Stanford HAI · MIT CSAIL<br>
+    <span>Tutti i dati sono verificati e aggiornati</span>
+  </div>
+</footer>
+
+</body>
+</html>

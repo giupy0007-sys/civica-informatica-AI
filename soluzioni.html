@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soluzioni per proteggere i sistemi di IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #060810;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,229,255,0.15);
+    --card: rgba(13,18,32,0.8);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(6,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  section {
+    padding: 9rem 4rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #94a3b8;
+    max-width: 760px;
+    margin-bottom: 3rem;
+  }
+
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .solution-card {
+    padding: 2.3rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .solution-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,229,255,0.35);
+  }
+
+  .solution-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.4s;
+    transform-origin: left;
+  }
+
+  .solution-card:hover::after { transform: scaleX(1); }
+
+  .solution-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(0,229,255,0.1);
+    line-height: 1;
+    margin-bottom: 0.6rem;
+  }
+
+  .solution-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .solution-card p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .highlight-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin-top: 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  .page-nav {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg2);
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  .footer-left span { color: var(--accent); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: right;
+    line-height: 2;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 8rem 1.5rem 4rem; }
+    .solutions-grid { grid-template-columns: 1fr; }
+    footer {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IA · Sicurezza</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cos-e.html">Cos'è</a></li>
+    <li><a href="minacce.html">Minacce</a></li>
+    <li><a href="casi.html">Casi Reali</a></li>
+    <li><a href="normativa.html">Normativa</a></li>
+    <li><a href="soluzioni.html">Soluzioni</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+</nav>
+
+<section>
+  <div class="section-label">05 — Difesa e protezione</div>
+  <h2>Come si protegge<br>un sistema di IA?</h2>
+  <p class="section-intro">
+    Difendere un sistema di intelligenza artificiale significa intervenire su più livelli:
+    dati, modello, controlli, persone e organizzazione. Non esiste una sola soluzione,
+    ma una combinazione di tecniche e responsabilità che rendono il sistema più robusto e affidabile.
+  </p>
+
+  <div class="solutions-grid">
+    <div class="solution-card">
+      <div class="solution-number">01</div>
+      <h3>Adversarial Training</h3>
+      <p>
+        Durante l’addestramento si introducono anche esempi di input manipolati,
+        così il modello impara a riconoscerli e a resistere meglio agli attacchi.
+        È un modo per rendere l’IA più robusta di fronte a situazioni reali e tentativi di inganno.
+      </p>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-number">02</div>
+      <h3>Differential Privacy</h3>
+      <p>
+        Questa tecnica protegge i dati personali aggiungendo rumore statistico alle informazioni.
+        In questo modo il modello continua a funzionare, ma diventa molto più difficile
+        risalire ai dati dei singoli individui usati nell’addestramento.
+      </p>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-number">03</div>
+      <h3>Explainability e Audit</h3>
+      <p>
+        Un sistema di IA deve poter essere controllato e compreso, almeno nelle decisioni più importanti.
+        Audit periodici e strumenti di spiegabilità aiutano a verificare se il modello si comporta in modo corretto,
+        trasparente e coerente nel tempo.
+      </p>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-number">04</div>
+      <h3>Red Teaming</h3>
+      <p>
+        Gli esperti simulano veri attacchi contro il sistema prima del rilascio,
+        per individuare punti deboli e correggerli in anticipo.
+        In pratica si prova a “mettere in crisi” il modello per capire dove può fallire.
+      </p>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-number">05</div>
+      <h3>Monitoraggio continuo</h3>
+      <p>
+        Anche dopo la pubblicazione, un sistema di IA deve essere controllato costantemente.
+        Output anomali, richieste sospette o cambiamenti improvvisi nel comportamento
+        possono indicare errori, manipolazioni o attacchi in corso.
+      </p>
+    </div>
+
+    <div class="solution-card">
+      <div class="solution-number">06</div>
+      <h3>Governance e responsabilità</h3>
+      <p>
+        Proteggere l’IA significa anche stabilire chi risponde delle sue decisioni,
+        chi controlla i dati, chi interviene in caso di problema e quali regole devono essere seguite.
+        La sicurezza non è solo tecnica: è anche organizzativa ed etica.
+      </p>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    Un sistema di IA sicuro non è semplicemente un modello “intelligente”, ma un sistema
+    progettato per essere controllabile, verificabile e rispettoso delle persone.
+    La vera protezione nasce dall’unione di tecnologia, regole e responsabilità umana.
+  </div>
+
+  <div class="page-nav">
+    <a href="normativa.html" class="btn btn-ghost">← Pagina precedente</a>
+    <a href="quiz.html" class="btn btn-primary">Prosegui: Quiz →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <span>Sicurezza dei Sistemi e Modelli di IA</span><br>
+    Educazione Civica · Informatica<br>
+    Giuseppe Giacoia · 5ª LS-B<br>
+    Anno scolastico 2025-2026
+  </div>
+  <div class="footer-right">
+    Fonti: EU AI Act · NIST AI RMF<br>
+    ENISA · Stanford HAI · MIT CSAIL<br>
+    <span>Tutti i dati sono verificati e aggiornati</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Normativa europea sull'IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #060810;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --accent: #00e5ff;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(6,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  section {
+    padding: 9rem 4rem 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #94a3b8;
+    max-width: 760px;
+    margin-bottom: 3rem;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .text-block p {
+    color: #94a3b8;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+  }
+
+  .highlight-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .risk-pyramid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    max-width: 620px;
+  }
+
+  .risk-level {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: transform 0.3s;
+  }
+
+  .risk-level:hover {
+    transform: translateX(6px);
+  }
+
+  .risk-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .risk-unacceptable {
+    background: rgba(244,63,94,0.1);
+    border-left: 4px solid #f43f5e;
+  }
+
+  .risk-unacceptable .risk-dot { background: #f43f5e; }
+
+  .risk-high {
+    background: rgba(245,158,11,0.1);
+    border-left: 4px solid #f59e0b;
+  }
+
+  .risk-high .risk-dot { background: #f59e0b; }
+
+  .risk-limited {
+    background: rgba(0,229,255,0.06);
+    border-left: 4px solid #00bcd4;
+  }
+
+  .risk-limited .risk-dot { background: #00bcd4; }
+
+  .risk-minimal {
+    background: rgba(16,185,129,0.08);
+    border-left: 4px solid #10b981;
+  }
+
+  .risk-minimal .risk-dot { background: #10b981; }
+
+  .risk-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    width: 160px;
+    flex-shrink: 0;
+  }
+
+  .risk-desc {
+    color: #94a3b8;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .page-nav {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg2);
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  .footer-left span { color: var(--accent); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: right;
+    line-height: 2;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 8rem 1.5rem 4rem; }
+    .two-col { grid-template-columns: 1fr; gap: 2rem; }
+    .risk-level {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .risk-name {
+      width: auto;
+    }
+    footer {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IA · Sicurezza</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cos-e.html">Cos'è</a></li>
+    <li><a href="minacce.html">Minacce</a></li>
+    <li><a href="casi.html">Casi Reali</a></li>
+    <li><a href="normativa.html">Normativa</a></li>
+    <li><a href="soluzioni.html">Soluzioni</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+</nav>
+
+<section>
+  <div class="section-label">04 — Normativa europea</div>
+  <h2>L'EU AI Act:<br>la legge europea<br>sull'intelligenza artificiale</h2>
+  <p class="section-intro">
+    L’Unione Europea ha scelto di regolamentare l’intelligenza artificiale con un approccio
+    basato sul rischio. L’idea è semplice: più un sistema di IA può incidere sulla vita,
+    sui diritti e sulla sicurezza delle persone, più dovrà rispettare obblighi rigorosi.
+  </p>
+
+  <div class="two-col">
+    <div class="text-block">
+      <p>
+        L’EU AI Act rappresenta uno dei primi grandi tentativi di creare regole precise
+        per l’uso dell’intelligenza artificiale. Non si limita a parlare di innovazione,
+        ma stabilisce anche limiti, responsabilità e controlli.
+      </p>
+      <p>
+        Il regolamento distingue i sistemi di IA in diverse categorie di rischio.
+        Alcuni sistemi sono considerati così pericolosi da essere vietati, mentre altri
+        possono essere usati solo rispettando specifici obblighi di trasparenza,
+        documentazione, qualità dei dati e supervisione umana.
+      </p>
+      <p>
+        Questo significa che la sicurezza dell’IA non dipende solo dai programmatori,
+        ma anche dalle leggi, dalle istituzioni e dalle aziende che sviluppano o adottano
+        questi sistemi nella vita quotidiana.
+      </p>
+
+      <div class="highlight-box">
+        L’obiettivo dell’EU AI Act è trovare un equilibrio tra
+        <span style="color:var(--accent)">innovazione tecnologica</span> e
+        <span style="color:var(--accent)">tutela dei diritti fondamentali</span>.
+      </div>
+
+      <p>
+        In pratica, i sistemi ad alto rischio devono essere progettati e controllati
+        con maggiore attenzione. Devono essere più trasparenti, più affidabili e più facili
+        da verificare. Questo riguarda settori delicati come la sanità, la scuola,
+        il lavoro, la giustizia, i trasporti e i servizi essenziali.
+      </p>
+    </div>
+
+    <div>
+      <p style="font-family:'Space Mono', monospace; font-size:0.7rem; letter-spacing:0.1em; color:var(--muted); margin-bottom:1.2rem; text-transform:uppercase;">
+        Classificazione del rischio
+      </p>
+
+      <div class="risk-pyramid">
+        <div class="risk-level risk-unacceptable">
+          <div class="risk-dot"></div>
+          <div class="risk-name" style="color:#f43f5e;">Inaccettabile</div>
+          <div class="risk-desc">
+            Sistemi ritenuti troppo pericolosi per i diritti delle persone, come certe forme
+            di manipolazione, sorveglianza abusiva o social scoring. <strong>Uso vietato.</strong>
+          </div>
+        </div>
+
+        <div class="risk-level risk-high">
+          <div class="risk-dot"></div>
+          <div class="risk-name" style="color:#f59e0b;">Alto rischio</div>
+          <div class="risk-desc">
+            Sistemi usati in ambiti delicati come sanità, selezione del personale,
+            istruzione, credito, infrastrutture e sicurezza. <strong>Uso consentito ma regolato.</strong>
+          </div>
+        </div>
+
+        <div class="risk-level risk-limited">
+          <div class="risk-dot"></div>
+          <div class="risk-name" style="color:#00bcd4;">Rischio limitato</div>
+          <div class="risk-desc">
+            Sistemi come chatbot o contenuti generati artificialmente, per i quali
+            è richiesto soprattutto un obbligo di <strong>trasparenza</strong> verso l’utente.
+          </div>
+        </div>
+
+        <div class="risk-level risk-minimal">
+          <div class="risk-dot"></div>
+          <div class="risk-name" style="color:#10b981;">Rischio minimo</div>
+          <div class="risk-desc">
+            Applicazioni meno critiche, come filtri antispam, sistemi di raccomandazione
+            o usi ricreativi. <strong>Maggiore libertà di utilizzo.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    In conclusione, l’EU AI Act mostra che la sicurezza dell’intelligenza artificiale
+    non è solo una questione tecnica, ma anche civica, giuridica e sociale.
+    Regolare l’IA significa proteggere le persone dagli abusi e rendere la tecnologia
+    più affidabile e responsabile.
+  </div>
+
+  <div class="page-nav">
+    <a href="casi.html" class="btn btn-ghost">← Pagina precedente</a>
+    <a href="soluzioni.html" class="btn btn-primary">Prosegui: Soluzioni →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <span>Sicurezza dei Sistemi e Modelli di IA</span><br>
+    Educazione Civica · Informatica<br>
+    Giuseppe Giacoia · 5ª LS-B<br>
+    Anno scolastico 2025-2026
+  </div>
+  <div class="footer-right">
+    Fonti: EU AI Act · NIST AI RMF<br>
+    ENISA · Stanford HAI · MIT CSAIL<br>
+    <span>Tutti i dati sono verificati e aggiornati</span>
+  </div>
+</footer>
+
+</body>
+</html>

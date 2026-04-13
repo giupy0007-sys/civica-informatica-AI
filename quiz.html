@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz sulla sicurezza dei sistemi di IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #060810;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --border: rgba(0,229,255,0.15);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(6,8,16,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  section {
+    padding: 9rem 4rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #94a3b8;
+    max-width: 760px;
+    margin-bottom: 3rem;
+  }
+
+  .quiz-section {
+    background: linear-gradient(135deg, rgba(124,58,237,0.10) 0%, rgba(0,229,255,0.05) 100%);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 12px;
+    padding: 3rem;
+  }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.96rem;
+    color: #94a3b8;
+    background: rgba(13,18,32,0.5);
+    line-height: 1.6;
+  }
+
+  .quiz-opt:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: rgba(0,229,255,0.05);
+  }
+
+  .quiz-opt.correct {
+    border-color: #10b981;
+    background: rgba(16,185,129,0.1);
+    color: #10b981;
+  }
+
+  .quiz-opt.wrong {
+    border-color: #f43f5e;
+    background: rgba(244,63,94,0.1);
+    color: #f43f5e;
+  }
+
+  .quiz-opt .opt-letter {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    width: 26px;
+    height: 26px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .quiz-feedback {
+    margin-top: 1.5rem;
+    padding: 1rem 1.3rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+    line-height: 1.7;
+  }
+
+  .quiz-feedback.show { display: block; }
+
+  .quiz-feedback.correct-fb {
+    background: rgba(16,185,129,0.1);
+    color: #10b981;
+    border: 1px solid rgba(16,185,129,0.3);
+  }
+
+  .quiz-feedback.wrong-fb {
+    background: rgba(244,63,94,0.1);
+    color: #f43f5e;
+    border: 1px solid rgba(244,63,94,0.3);
+  }
+
+  .quiz-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .quiz-counter {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .btn {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .result-box {
+    text-align: center;
+    padding: 2rem 0;
+  }
+
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .result-msg {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .page-nav {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg2);
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    line-height: 2;
+  }
+
+  .footer-left span { color: var(--accent); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: right;
+    line-height: 2;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 8rem 1.5rem 4rem; }
+    .quiz-section { padding: 1.5rem; }
+    .quiz-question { font-size: 1.3rem; }
+    footer {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .footer-right { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IA · Sicurezza</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="cos-e.html">Cos'è</a></li>
+    <li><a href="minacce.html">Minacce</a></li>
+    <li><a href="casi.html">Casi Reali</a></li>
+    <li><a href="normativa.html">Normativa</a></li>
+    <li><a href="soluzioni.html">Soluzioni</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+  </ul>
+</nav>
+
+<section>
+  <div class="section-label">06 — Verifica finale</div>
+  <h2>Quiz interattivo</h2>
+  <p class="section-intro">
+    Dopo aver esplorato il sito, puoi mettere alla prova le tue conoscenze.
+    Rispondi alle domande e controlla il tuo punteggio finale.
+  </p>
+
+  <div class="quiz-section">
+    <div id="quiz-container">
+      <div class="quiz-question" id="q-text"></div>
+      <div class="quiz-options" id="q-options"></div>
+      <div class="quiz-feedback" id="q-feedback"></div>
+
+      <div class="quiz-nav">
+        <span class="quiz-counter" id="q-counter"></span>
+        <button class="btn btn-ghost" id="q-next" style="display:none;" onclick="nextQuestion()">Prossima →</button>
+      </div>
+    </div>
+
+    <div id="quiz-result" class="result-box" style="display:none;">
+      <div class="result-score" id="result-score"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:2rem;">Riprova il quiz</button>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="soluzioni.html" class="btn btn-ghost">← Pagina precedente</a>
+    <a href="index.html" class="btn btn-primary">Torna alla home</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <span>Sicurezza dei Sistemi e Modelli di IA</span><br>
+    Educazione Civica · Informatica<br>
+    Giuseppe Giacoia · 5ª LS-B<br>
+    Anno scolastico 2025-2026
+  </div>
+  <div class="footer-right">
+    Fonti: EU AI Act · NIST AI RMF<br>
+    ENISA · Stanford HAI · MIT CSAIL<br>
+    <span>Tutti i dati sono verificati e aggiornati</span>
+  </div>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Cos'è un attacco adversarial a un sistema di IA?",
+      opts: [
+        "Un attacco fisico al computer che ospita il modello",
+        "Una modifica minima dell'input che induce il modello a sbagliare",
+        "Un aggiornamento software non autorizzato",
+        "La cancellazione completa del dataset"
+      ],
+      correct: 1,
+      feedback: "Esatto. Un attacco adversarial consiste nel modificare in modo quasi impercettibile un input per far sbagliare il modello."
+    },
+    {
+      q: "Che cosa si intende per data poisoning?",
+      opts: [
+        "La perdita accidentale di file dal server",
+        "L'inserimento di dati manipolati nel dataset di addestramento",
+        "La crittografia dei dati durante il training",
+        "Il danneggiamento fisico del computer"
+      ],
+      correct: 1,
+      feedback: "Corretto. Il data poisoning altera il dataset di addestramento per influenzare negativamente il comportamento del modello."
+    },
+    {
+      q: "Quale tra questi è un esempio di sistema ad alto rischio secondo l'approccio europeo?",
+      opts: [
+        "Un videogioco con personaggi intelligenti",
+        "Un filtro antispam per la posta elettronica",
+        "Un sistema di IA usato nella diagnostica medica",
+        "Un'app che suggerisce musica"
+      ],
+      correct: 2,
+      feedback: "Giusto. I sistemi usati in ambito medico rientrano tra quelli ad alto rischio, perché possono incidere direttamente sulla salute delle persone."
+    },
+    {
+      q: "A cosa serve la Differential Privacy?",
+      opts: [
+        "A velocizzare l'addestramento del modello",
+        "A ridurre il consumo energetico dei server",
+        "A proteggere i dati personali durante l'uso o l'addestramento",
+        "A cambiare automaticamente il linguaggio del chatbot"
+      ],
+      correct: 2,
+      feedback: "Esatto. La Differential Privacy aiuta a proteggere i dati individuali rendendo molto difficile risalire alle informazioni personali."
+    },
+    {
+      q: "Perché il monitoraggio continuo è importante dopo il rilascio di un sistema di IA?",
+      opts: [
+        "Per cambiare la grafica del sito",
+        "Per individuare anomalie, errori o possibili attacchi nel tempo",
+        "Per eliminare tutte le decisioni umane",
+        "Per rendere obbligatorio il quiz finale"
+      ],
+      correct: 1,
+      feedback: "Perfetto. Un sistema di IA va controllato anche dopo il rilascio, perché problemi e attacchi possono emergere nel tempo."
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function loadQuestion() {
+    const q = questions[current];
+    document.getElementById('q-text').textContent = q.q;
+    document.getElementById('q-counter').textContent = `Domanda ${current + 1} di ${questions.length}`;
+    document.getElementById('q-next').style.display = 'none';
+    document.getElementById('q-feedback').className = 'quiz-feedback';
+    document.getElementById('q-feedback').textContent = '';
+    answered = false;
+
+    const opts = document.getElementById('q-options');
+    opts.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    q.opts.forEach((opt, i) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-opt';
+      div.innerHTML = `<span class="opt-letter">${letters[i]}</span> ${opt}`;
+      div.onclick = () => answer(i, div, q.correct, q.feedback);
+      opts.appendChild(div);
+    });
+  }
+
+  function answer(idx, el, correct, feedback) {
+    if (answered) return;
+    answered = true;
+
+    const allOpts = document.querySelectorAll('.quiz-opt');
+    allOpts.forEach(o => o.style.pointerEvents = 'none');
+
+    const fb = document.getElementById('q-feedback');
+
+    if (idx === correct) {
+      el.classList.add('correct');
+      score++;
+      fb.textContent = '✓ ' + feedback;
+      fb.className = 'quiz-feedback correct-fb show';
+    } else {
+      el.classList.add('wrong');
+      allOpts[correct].classList.add('correct');
+      fb.textContent = '✗ ' + feedback;
+      fb.className = 'quiz-feedback wrong-fb show';
+    }
+
+    document.getElementById('q-next').style.display = 'inline-block';
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('result-score').textContent = `${score} / ${questions.length}`;
+
+    const msgs = {
+      5: "Perfetto. Hai compreso molto bene i concetti principali della sicurezza dell’IA.",
+      4: "Ottimo risultato. Hai una preparazione solida sull’argomento.",
+      3: "Buon lavoro. Hai capito le basi, ma puoi ancora migliorare.",
+      2: "Risultato discreto. Ti conviene ripassare alcuni concetti.",
+      1: "Hai iniziato, ma serve ancora un po’ di ripasso.",
+      0: "Meglio rileggere il sito dall’inizio e poi riprovare."
+    };
+
+    document.getElementById('result-msg').textContent = msgs[score] || msgs[0];
+  }
+
+  function restartQuiz() {
+    current = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quiz-container').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    loadQuestion();
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
